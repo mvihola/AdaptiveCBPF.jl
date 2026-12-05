@@ -16,9 +16,11 @@ Pkg.add(url="https://github.com/mvihola/AdaptiveCBPF.jl")
 ## Quick start
 
 The adaptive CBPF is used for sampling from the smoothing distribution of the form:
+
 $$
-    \pi(x_{1:T}) \propto M_1(x_1)G_1(x_1) \prod_{t=2}^T M_t(x_{t-1}, x_t) G_t(x_{t-1}, x_t),
+\pi(x_{1:T}) \propto M_1(x_1)G_1(x_1) \prod_{t=2}^T M_t(x_{t-1}, x_t) G_t(x_{t-1}, x_t),
 $$
+
 where $M_1$ and $(M_t)_{t\ge 2}$ are the initial probability density and Markov transition densities, and $G_t$ are non-negative potential functions.
 
 The necessary ingredients in the implementation are as follows:
