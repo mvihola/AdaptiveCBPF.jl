@@ -1,0 +1,24 @@
+name = "AdaptiveCBPF"
+uuid = "e990a720-9806-4cd3-ac47-e867c99ce1ed"
+version = "0.1.0"
+authors = ["Matti Vihola <mvihola@iki.fi>"]
+
+[deps]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+ProgressMeter = "92933f4c-e287-5a05-a399-4b506db050ca"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+
+[weakdeps]
+AdaptiveParticleMCMC = "80dd4f21-a330-47dc-9fe5-4758e06b94f1"
+ResamplingsVaryingNs = "5247363d-09fe-4212-bd97-e1215f64c1c2"
+
+[extensions]
+AdaptiveCBPFAdaptiveParticleMCMCExt = "AdaptiveParticleMCMC"
+AdaptiveCBPFResamplingsExt = "ResamplingsVaryingNs"
+
+[compat]
+LinearAlgebra = "1.12.0"
+ProgressMeter = "1.11.0"
+Random = "1.11.0"
+Statistics = "1.11.1"
