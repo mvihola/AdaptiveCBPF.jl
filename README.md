@@ -33,7 +33,7 @@ The necessary ingredients in the implementation are as follows:
 * `logM`: Function that returns the value of $\log M_t(x_{t-1}, x_t)$ when called as `logM(t, x_prev, x, scratch)`. Note that with $t=1$, the function must not use `x_prev` at all.
 * `logG`: Function that returns the value of $\log G_t(x_{t-1}, x_t)$ with the same syntax as `logM`.
 
-Here's an example of $(M_t)$ which correspond to a random walk model with $N(0,1)$ increments and $(G_t)$ stem from likelihoods of the noisy observations $Y_t \sim N(X_t + \mu, 1)$, where $\mu\in\R$ is an offset parameter (mean).
+Here's an example of $(M_t)$ which correspond to a random walk model with $N(0,1)$ increments and $(G_t)$ stem from likelihoods of the noisy observations $Y_t \sim N(X_t + \mu, 1)$, where $\mu\in\mathbb{R}$ is an offset parameter (mean).
 
 ```julia
 using AdaptiveCBPF, Distributions, Random
