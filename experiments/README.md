@@ -1,7 +1,11 @@
 
 # Experiments in the paper
 
-Before running the code, clone the repository to your own computer and launch Julia in this folder (`experiments`):
+This folder contains the code for the experiments reported in the [paper](https://arxiv.org/abs/2611.36478).
+
+## Before running the code
+
+Clone the repository to your own computer and launch Julia in this folder (`experiments`):
 
 ```sh
 julia
