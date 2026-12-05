@@ -60,8 +60,10 @@ mutable struct MyScratch
 end
 Base.copy(s::MyScratch) = MyScratch(s.μ, copy(s.y))
 
-# Use synthetic data from the model:
+# Synthetic data of length T from the model
+T = 10
 x = cumsum(randn(T)); const y = x + randn(T)
+
 # Scratch space contains reference to data:
 scratch = MyScratch(0.0, y)
 
@@ -92,8 +94,8 @@ end
 # * Prefer pure functions (that only rely on inputs; put data to scratch)
 # * Avoid heap allocations and/or type changes
 
-# Test run: N particles, n iterations, time series length T
-N_max=64; T=10; n=10000
+# At most N_max particles, n iterations
+N_max = 64; n = 10000
 
 # AdaptiveCBPFState data structures
 state = AdaptiveCBPFState(T, N_max, x0, scratch, M!, logG, logM)
@@ -150,7 +152,7 @@ If you want to use AdaptiveCBPF.jl within particle Gibbs, you can use the interf
 
 ```julia
 # If you have not installed AdaptiveParticleMCMC, run these commands before:
-# using Pkg; # Pkg.add(url="https://github.com/mvihola/AdaptiveParticleMCMC.jl")
+#using Pkg; Pkg.add(url="https://github.com/mvihola/AdaptiveParticleMCMC.jl")
 using AdaptiveParticleMCMC
 
 # Parameter is just the mean; define initial value:
