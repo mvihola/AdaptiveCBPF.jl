@@ -107,8 +107,8 @@ res_plot!(axSelN2, out_adapt, r -> r.N_end, sampling_frequency = fs, ind=ind2, b
 Makie.hlines!(axSelN2, 27, color=default_blue, linewidth=0.5)
 
 
-res_plot!(axSel3, out_adapt, c_ire, sampling_frequency = fs,  ind=ind3, band=true, label=L"\mathrm{Fixed}")
-res_plot!(axSel3, out_N27, c_ire, sampling_frequency = fs, ind=ind3, color=default_blue, band=true, alpha=0.5, label=L"\mathrm{Adaptive}")
+res_plot!(axSel3, out_adapt, c_ire, sampling_frequency = fs,  ind=ind3, band=true, label=L"\mathrm{Adaptive}")
+res_plot!(axSel3, out_N27, c_ire, sampling_frequency = fs, ind=ind3, color=default_blue, band=true, alpha=0.5, label=L"\mathrm{Fixed}")
 
 res_plot!(axSelN3, out_adapt, r -> r.N_end, sampling_frequency = fs, ind=ind3, label=L"\mathrm{Adaptive}", band=true)
 Makie.hlines!(axSelN3, 27, color=default_blue, label=L"\mathrm{Fixed}", linewidth=0.5)

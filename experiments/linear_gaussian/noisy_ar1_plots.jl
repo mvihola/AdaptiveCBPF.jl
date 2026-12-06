@@ -48,10 +48,10 @@ function smoothing_plot!(axis, scratch)
     ks = kalman_smoother(scratch)
     T = length(y)
     μ = ks.smooth_mean
-    δ = 0.5*sqrt.(ks.smooth_var)
+    δ = 0.67*sqrt.(ks.smooth_var)
     Δ = 1.96*sqrt.(ks.smooth_var)
     band_lines!(axis, 1:T, μ .- Δ, μ .+ Δ, color=:lightgray, linewidth=0.1, label=L"\pi(x_t)\  95\%")
-    band_lines!(axis, 1:T, μ .- δ, μ .+ δ, color=:gray, linewidth=0.1, label=L"\pi(x_t)\ 95\%")
+    band_lines!(axis, 1:T, μ .- δ, μ .+ δ, color=:gray, linewidth=0.1, label=L"\pi(x_t)\ 50\%")
     Makie.scatter!(axis, 1:T, scratch.y, alpha=0.5, markersize=4, label=L"y_t")
 end
 smoothing_plot!(axSmooth, scratch)
@@ -81,38 +81,38 @@ save(joinpath(@__DIR__, "noisy_ar1_scenario_transparent.pdf"), f_scen_trans; pt_
 cms = (16.6, 7)
 f2 = default_figure(cms)
 
-ga2 = f2[1, 1] = GridLayout()
-gb2 = f2[1, 2] = GridLayout()
-gc2 = f2[2, 1] = GridLayout()
-gd2 = f2[2, 2] = GridLayout()
+ga2 = f2[2, 1] = GridLayout()
+gb2 = f2[2, 2] = GridLayout()
+gc2 = f2[1, 1] = GridLayout()
+gd2 = f2[1, 2] = GridLayout()
 
-axNs_boot = Makie.Axis(ga2[1,1], ylabel=L"N_t", yscale = log2, title=L"\mathrm{Bootstrap}", xautolimitmargin = (0.01,0.01))
-hidexdecorations!(axNs_boot; grid=false)
-axNs_kalman = Makie.Axis(gb2[1,1], yscale = log2, title=L"\mathrm{Optimal}", xautolimitmargin = (0.01,0.01))
-hidexdecorations!(axNs_kalman; grid=false)
+axNs_boot = Makie.Axis(ga2[1,1], ylabel=L"N_t", yscale = log2, xautolimitmargin = (0.01,0.01), xlabel=L"t")
+axNs_kalman = Makie.Axis(gb2[1,1], yscale = log2, xautolimitmargin = (0.01,0.01), xlabel=L"t")
+
 println("Ns, Bootstrap:")
 res_plot!(axNs_boot, bootstrap, r -> r.N_end, label=L"\mathrm{Adaptive}", band=true)
 Makie.hlines!(axNs_boot, N_bootstrap, label=L"\mathrm{Fixed}", linewidth=linewidth)
-
-axislegend(axNs_boot; position=:lt, framevisible = false, orientation = :vertical, padding=(0,0,0,0), patchsize = (20, 6))
 
 println("Ns, Optimal:")
 res_plot!(axNs_kalman, kalman, r -> r.N_end, band=true)
 Makie.hlines!(axNs_kalman, N_kalman, linewidth=linewidth)
 
-axIact_boot = Makie.Axis(gc2[1,1], xlabel=L"t", ylabel=L"\mathrm{IRE}", xautolimitmargin = (0.01,0.01), 
+axIact_boot = Makie.Axis(gc2[1,1], xlabel=L"t", title=L"\mathrm{Bootstrap}", ylabel=L"\mathrm{IRE}", xautolimitmargin = (0.01,0.01), 
                        yscale = log10)
-axIact_kalman = Makie.Axis(gd2[1,1], xlabel=L"t", yscale = log10, xautolimitmargin = (0.01,0.01))
+axIact_kalman = Makie.Axis(gd2[1,1], xlabel=L"t", title=L"\mathrm{Optimal}", yscale = log10, xautolimitmargin = (0.01,0.01))
 ire(r) = r.stats.iact*r.elapsed_time
+hidexdecorations!(axIact_boot; grid=false)
+hidexdecorations!(axIact_kalman; grid=false)
 
 default_blue = Makie.wong_colors()[1]
 println("IREs, Bootstrap:")
-res_plot!(axIact_boot, bootstrap, ire; summary=q90, band=true, showmax=true)
-res_plot!(axIact_boot, bootstrap_fixed, ire; color=default_blue, alpha=0.5, summary=q90, band=true, showmax=true)
+res_plot!(axIact_boot, bootstrap, ire; summary=q90, band=true, showmax=true, label=L"\mathrm{Adaptive}")
+res_plot!(axIact_boot, bootstrap_fixed, ire; color=default_blue, alpha=0.5, summary=q90, band=true, showmax=true, label=L"\mathrm{Fixed}")
+axislegend(axIact_boot; position=:lt, framevisible = false, orientation = :vertical, padding=(0,0,0,0), patchsize = (20, 6))
+
 println("IREs, Optimal:")
 res_plot!(axIact_kalman, kalman, ire, summary=q90, band=true, showmax=true)
 res_plot!(axIact_kalman, kalman_fixed, ire; color=default_blue, alpha=0.5, summary=q90, band=true, showmax=true)
-
 save(joinpath(@__DIR__, "noisy_ar1_Ns_ires.pdf"), f2; pt_per_unit=1)
 
 transparent_background!(f2)
